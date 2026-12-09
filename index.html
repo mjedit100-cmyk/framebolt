@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Framebolt is a Windows screen recorder built for modest PCs.">
+<title>Framebolt · Windows Screen Recorder</title>
+<style>
+:root{color-scheme:dark;--bg:#10141b;--panel:#171e28;--line:#333e50;--ink:#f6f5f0;--muted:#b7c0cf;--accent:#ff7566}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}header img{width:34px;height:34px;object-fit:contain}header strong{display:flex;align-items:center;gap:12px;font-size:20px}a{color:var(--accent)}a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.hero{max-width:740px;padding:88px 0 64px}h1{font-size:clamp(42px,8vw,86px);letter-spacing:-.06em;line-height:1.03;margin:0 0 24px}p{color:var(--muted);margin:0 0 18px}.hero p{font-size:20px;max-width:630px}.download{display:inline-block;margin:10px 0;padding:12px 20px;border-radius:9px;background:var(--accent);color:#171518;font-weight:750;text-decoration:none}.hero small{display:block;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.grid article,.setup{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}h2{font-size:20px;margin:0 0 8px}.grid p,.setup p:last-child{margin-bottom:0}.setup{margin:28px 0 72px}code{overflow-wrap:anywhere;color:var(--ink)}@media(max-width:600px){.hero{padding:57px 0 42px}}
+</style>
+</head>
+<body><main>
+<header><strong><img src="framebolt.png" alt="">Framebolt</strong><a href="https://github.com/mjedit100-cmyk/framebolt/releases">Releases</a></header>
+<section class="hero"><h1>Screen recording for modest PCs.</h1><p>Capture gameplay or your desktop on Windows with hardware encoding, flexible quality settings, and separate audio tracks.</p>
+<a class="download" id="download" href="https://github.com/mjedit100-cmyk/framebolt/releases/latest">Download for Windows</a><small id="version">Windows 10 or 11 · 64-bit</small></section>
+<section class="grid" aria-label="Features"><article><h2>Hardware encoding</h2><p>Use a compatible AMD, NVIDIA, or Intel GPU, with a CPU fallback.</p></article><article><h2>Separate audio tracks</h2><p>Save microphone and system audio separately in the same MP4.</p></article><article><h2>Small automatic updates</h2><p>Framebolt downloads changed parts and applies the update when you close the app.</p></article></section>
+<section class="setup"><h2>Getting started</h2><p>Framebolt uses FFmpeg. If you need it, open Terminal and run <code>winget install Gyan.FFmpeg</code>, then reopen Framebolt. Recordings go to Videos → Recordz by default.</p><p>Windows may show an unknown-publisher notice for the unsigned installer.</p></section>
+</main><script>
+fetch('https://api.github.com/repos/mjedit100-cmyk/framebolt/releases/latest')
+  .then(response => { if (!response.ok) throw Error(); return response.json(); })
+  .then(release => {
+    const installer = release.assets.find(asset => /^Framebolt-Setup-[\d.]+\.exe$/.test(asset.name));
+    if (!installer) return;
+    document.querySelector('#download').href = installer.browser_download_url;
+    document.querySelector('#version').textContent += ' · ' + release.tag_name;
+  }).catch(() => {});
+</script></body></html>
