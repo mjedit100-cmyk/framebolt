@@ -1,6 +1,6 @@
 async function showLatestRelease() {
   try {
-    const response = await fetch('https://api.github.com/repos/mjedit100-cmyk/framebolt/releases/latest');
+    const response = await fetch('https://api.github.com/repos/mjedit100-cmyk/framebolt/releases/latest', { cache: 'no-store' });
     if (!response.ok) return;
     const release = await response.json();
     const installer = release.assets.find(asset => /^Framebolt-Setup-[\d.]+\.exe$/.test(asset.name));
